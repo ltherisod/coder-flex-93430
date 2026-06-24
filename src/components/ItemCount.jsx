@@ -56,10 +56,10 @@ useEffect(()=>{
 
   return (
     <div>
-        <button onClick={restar} disabled={count === 0}>-</button>
-        <span>{count}</span>
-        <button onClick={sumar} disabled={count === stock}>+</button>
-        <button onClick={finalizarCompra} disabled={count === 0 || stock === 0}>Comprar</button>
+        <button className='btn btn-danger' onClick={restar} disabled={count === 0}>-</button>
+        <span className='btn'>{count}</span>
+        <button className='btn btn-success' onClick={sumar} disabled={count === stock}>+</button>
+        <button className='btn btn-primary' onClick={finalizarCompra} disabled={count === 0 || stock === 0}>Comprar</button>
     </div>
   )
 }
