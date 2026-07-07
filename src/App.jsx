@@ -11,7 +11,6 @@ function App() {
 console.log('APP')
   return (
     <>
-    {/* <Navbar/> */}
     <NavbarRB/>
     <ItemListContainer greeting="Bienvenidos a mi App!"/>
     <ItemCount stock={10}/>
