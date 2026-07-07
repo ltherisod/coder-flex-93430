@@ -4,6 +4,7 @@ import "../styles/Navbar.css"
 //IMAGEN EN SRC
 import logoShop from "../assets/logo-shop.png"
 import CartWidget from "./CartWidget"
+import { NavLink } from "react-router-dom"
 
 //DECLARACION DEL COMPONENTE:
 const Navbar = ()=> {
@@ -14,10 +15,12 @@ const Navbar = ()=> {
             {/* IMAGEN DENTRO DE PUBLIC */}
             {/* <img src='../favicon.svg' alt='logo'/> */}
             {/* IMAGEN DENTRO DE SRC */}
-            <img src={logoShop} alt='logo' className="logo"/>
-            <a className='anchor-nav' href="">Nuevos</a>
-            <a className='anchor-nav' href="">Ofertas</a>
-            <a className='anchor-nav' href="">Mas vendidos</a>
+            <NavLink to='/'>
+             <img src={logoShop} alt='logo' className="logo"/>
+            </NavLink>
+            <NavLink className='anchor-nav' to="/category/nuevos">Nuevos</NavLink>
+            <NavLink className='anchor-nav' to="/category/ofertas">Ofertas</NavLink>
+            <NavLink className='anchor-nav' to="/category/mas vendidos">Mas vendidos</NavLink>
             <CartWidget/>
         </nav>
     )
