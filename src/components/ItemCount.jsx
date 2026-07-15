@@ -1,6 +1,6 @@
 import React,{useState, useEffect} from 'react'
 
-const ItemCount = ({stock}) => {
+const ItemCount = ({stock, onAdd}) => {
 
 const [count, setCount]=useState(1)
 
@@ -21,19 +21,25 @@ const restar = ()=> {
 
 //ejemplo
 const finalizarCompra = ()=> {
-    
+    onAdd(count)
 }
 
 
 
 
   return (
-    <div>
+    <>
+    {
+        stock > 0
+        ?<div>
         <button className='btn btn-danger' onClick={restar} disabled={count === 0}>-</button>
         <span className='btn'>{count}</span>
         <button className='btn btn-success' onClick={sumar} disabled={count === stock}>+</button>
         <button className='btn btn-primary' onClick={finalizarCompra} disabled={count === 0 || stock === 0}>Comprar</button>
     </div>
+    : <p>Lo sentimos, no hay más stock disponible 🫠</p>
+    }
+    </>
   )
 }
 
