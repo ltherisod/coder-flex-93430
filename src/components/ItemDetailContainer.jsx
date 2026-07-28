@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { getOneProduct } from '../mock/data'
 import ItemDetail from './ItemDetail'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import LoadingComponent from './LoadingComponent'
+import { doc, getDoc } from 'firebase/firestore'
+import { db } from '../service/firebase'
 
 const ItemDetailContainer = () => {
     const [detail, setDetail]=useState({})
@@ -10,12 +12,28 @@ const ItemDetailContainer = () => {
     // const param = useParams()
     // console.log(param, 'param')
     const {id}= useParams()
+    const navigate= useNavigate()
 
-    useEffect(()=> {
-        getOneProduct(id)
-        .then((res)=> setDetail(res))
+     useEffect(()=> {
+       const docRef= doc(db, "items", id)
+        getDoc(docRef)
+        .then((res)=> {
+          if(res.data()){
+            setDetail({id:res.id, ...res.data()})
+          }else{
+            navigate('/producto-inexistente')
+          }
+        })
+        .catch((error)=> console.log(error))
         .finally(()=> setLoader(false))
     },[id])
+
+
+    // useEffect(()=> {
+    //     getOneProduct(id)
+    //     .then((res)=> setDetail(res))
+    //     .finally(()=> setLoader(false))
+    // },[id])
 
   return (
     <>
