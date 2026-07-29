@@ -6,7 +6,7 @@ import ItemDetailContainer from './components/ItemDetailContainer'
 import ItemListContainer from './components/ItemListContainer'
 // import + NOMBRE DEL COMPONENTE + FROM + DIRECCION DEL ARCHIVO
 import Navbar from "./components/Navbar"
-import NavbarRB from './components/NavbarRB'
+import NavbarRB from '../NavbarRB'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 //3. DAR ACCESO AL CONTEXTO
 // NECESITAMOS IMPORTAR AL PROVEEDOR

@@ -66,7 +66,7 @@ const Checkout = () => {
   return (
     <>
       {orderId ? (
-        <div>
+        <div className='p-4'>
           <h1>Muchas gracias por tu compra!</h1>
           <h2>Tu orden es: {orderId}</h2>
           <Link className='btn btn-dark' to='/'>Volver a home</Link>

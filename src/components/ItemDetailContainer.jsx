@@ -13,7 +13,7 @@ const ItemDetailContainer = () => {
     // console.log(param, 'param')
     const {id}= useParams()
     const navigate= useNavigate()
-
+    //FIREBASE
      useEffect(()=> {
        const docRef= doc(db, "items", id)
         getDoc(docRef)
@@ -28,7 +28,7 @@ const ItemDetailContainer = () => {
         .finally(()=> setLoader(false))
     },[id])
 
-
+    //PROMESA
     // useEffect(()=> {
     //     getOneProduct(id)
     //     .then((res)=> setDetail(res))
